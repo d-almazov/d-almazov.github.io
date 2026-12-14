@@ -7,6 +7,7 @@
       {{ partial "article-header.html" (dict "page" . "label" (printf "%s %02d" (.Params.lessonLabel | default "Лекція") .Weight) "icon" "book") }}
       {{- if isset .Params "youtube" }}{{ partial "lesson-video.html" . }}{{ end }}
       <div class="prose">{{ .Content }}</div>
+      {{ partial "progress-toggle.html" (dict "page" . "kind" "lesson") }}
       {{ partial "pagination.html" . }}
     </article>
   </div>

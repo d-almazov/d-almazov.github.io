@@ -22,14 +22,14 @@
           {{ end }}
           {{ with $lecturesSection }}
             <li>
-              <details class="course-nav__group"{{ if or $inLectures (eq $current $course) }} open{{ end }}>
+              <details class="course-nav__group" data-progress-scope{{ if or $inLectures (eq $current $course) }} open{{ end }}>
                 <summary>
                   {{ partial "icon.html" (dict "name" "chevron-right" "class" "course-nav__toggle") }}
-                  <a href="{{ .RelPermalink }}"{{ if eq $current . }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "book") }}{{ .Title }}<span class="course-nav__count">{{ len .RegularPages }}</span></a>
+                  <a href="{{ .RelPermalink }}"{{ if eq $current . }} aria-current="page"{{ end }}>{{ partial "icon.html" (dict "name" "book") }}{{ .Title }}<span class="course-nav__count" data-progress-counter>{{ len .RegularPages }}</span></a>
                 </summary>
                 <ol class="course-nav__lessons">
                   {{ range .RegularPages.ByWeight }}
-                    <li><a href="{{ .RelPermalink }}"{{ if eq $current . }} aria-current="page"{{ end }}><span>{{ printf "%02d" .Weight }}</span>{{ .Title }}</a></li>
+                    <li><a href="{{ .RelPermalink }}" data-progress-key="{{ .RelPermalink }}"{{ if eq $current . }} aria-current="page"{{ end }}><span>{{ printf "%02d" .Weight }}</span>{{ .Title }}</a></li>
                   {{ end }}
                 </ol>
               </details>

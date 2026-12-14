@@ -40,6 +40,7 @@
     (resources.Get "css/course.css")
     (resources.Get "css/exercises.css")
     (resources.Get "css/lesson.css")
+    (resources.Get "css/progress.css")
     (resources.Get "css/syntax.css")
     | resources.Concat "css/site.css"
     | minify
@@ -73,6 +74,8 @@
   <script src="{{ $themeScript.RelPermalink }}" integrity="{{ $themeScript.Data.Integrity }}" defer></script>
   {{- $motionScript := resources.Get "js/motion.js" | minify | fingerprint -}}
   <script src="{{ $motionScript.RelPermalink }}" integrity="{{ $motionScript.Data.Integrity }}" defer></script>
+  {{- $progressScript := resources.Get "js/progress.js" | minify | fingerprint -}}
+  <script src="{{ $progressScript.RelPermalink }}" integrity="{{ $progressScript.Data.Integrity }}" defer></script>
   {{- if .Store.Get "hasLessonScript" }}
     {{- $lessonScript := resources.Get "js/lesson.js" | minify | fingerprint -}}
     <script src="{{ $lessonScript.RelPermalink }}" integrity="{{ $lessonScript.Data.Integrity }}" defer></script>

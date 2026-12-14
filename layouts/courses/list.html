@@ -65,6 +65,13 @@
           {{ with .Params.semester }}<div><dt>{{ partial "icon.html" (dict "name" "calendar") }}Формат</dt><dd>{{ . }}</dd></div>{{ end }}
         </dl>
 
+        {{ with $lectures }}{{ $keys := slice }}{{ range .RegularPages }}{{ $keys = $keys | append .RelPermalink }}{{ end }}
+          <div class="course-progress" data-progress-keys="{{ $keys | jsonify }}" hidden>
+            <p class="course-progress__text" data-progress-text aria-live="polite"></p>
+            <div class="course-progress__bar" data-progress-bar aria-hidden="true"></div>
+          </div>
+        {{ end }}
+
         <nav class="quick-links" aria-label="Матеріали курсу">
           {{ with .GetPage "syllabus" }}<a href="{{ .RelPermalink }}">{{ partial "icon.html" (dict "name" "compass") }}<strong>Силабус</strong><small>Мета, структура, оцінювання</small></a>{{ end }}
           {{ with $lectures }}{{ $n := len .RegularPages }}<a href="{{ .RelPermalink }}">{{ partial "icon.html" (dict "name" "book") }}<strong>Лекції</strong><small>{{ $n }} {{ partial "plural.html" (dict "n" $n "one" "лекція" "few" "лекції" "many" "лекцій") }}</small></a>{{ end }}

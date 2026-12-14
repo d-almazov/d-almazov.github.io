@@ -1,0 +1,16 @@
+{{- /*
+  "Mark as completed" box for a lesson or assignment. Progress is stored only in the browser (assets/js/progress.js).
+  Usage: partial "progress-toggle.html" (dict "page" . "kind" "lesson")   kind: lesson | assignment
+*/ -}}
+{{- $page := .page -}}
+{{- $isTask := eq .kind "assignment" -}}
+<div class="progress-toggle" data-progress-toggle data-progress-key="{{ $page.RelPermalink }}" hidden
+  data-text-todo="{{ if $isTask }}Завдання ще не виконане{{ else }}Урок ще не пройдено{{ end }}"
+  data-text-done="{{ if $isTask }}Завдання виконано{{ else }}Урок пройдено{{ end }}"
+  data-text-action="{{ if $isTask }}Позначити виконаним{{ else }}Позначити пройденим{{ end }}">
+  <p class="progress-toggle__label">
+    <span class="progress-toggle__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <span data-progress-label></span>
+  </p>
+  <button class="button button--secondary" type="button" data-progress-button aria-pressed="false"></button>
+</div>

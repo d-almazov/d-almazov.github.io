@@ -6,6 +6,7 @@
     <article class="course-main">
       {{ partial "article-header.html" (dict "page" . "label" (printf "Завдання %02d" .Weight) "icon" "check") }}
       <div class="prose">{{ .Content }}</div>
+      {{ partial "progress-toggle.html" (dict "page" . "kind" "assignment") }}
       {{ partial "pagination.html" . }}
     </article>
   </div>

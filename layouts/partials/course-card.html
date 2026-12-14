@@ -11,6 +11,12 @@
   </div>
   <h3><a href="{{ $course.RelPermalink }}">{{ $course.Title }}</a></h3>
   <p>{{ $course.Description }}</p>
+  {{- with $lectures }}{{ $keys := slice }}{{ range .RegularPages }}{{ $keys = $keys | append .RelPermalink }}{{ end }}
+  <div class="course-progress course-card__progress" data-progress-keys="{{ $keys | jsonify }}" data-progress-hide-empty hidden>
+    <p class="course-progress__text" data-progress-text></p>
+    <div class="course-progress__bar" data-progress-bar aria-hidden="true"></div>
+  </div>
+  {{- end }}
   <div class="course-card__footer">
     {{ with $lectures }}{{ $n := len .RegularPages }}<span>{{ partial "icon.html" (dict "name" "book") }}{{ $n }} {{ partial "plural.html" (dict "n" $n "one" "лекція" "few" "лекції" "many" "лекцій") }}</span>{{ end }}
     {{ with $course.Params.duration }}<span>{{ partial "icon.html" (dict "name" "clock") }}{{ . }}</span>{{ end }}

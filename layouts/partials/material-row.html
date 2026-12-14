@@ -1,6 +1,6 @@
 {{- /* One row in a Notion-like list of course materials. */ -}}
 {{- $p := .page -}}
-<article class="material-row" data-reveal style="--i:{{ .i | default 0 }}">
+<article class="material-row" data-progress-key="{{ $p.RelPermalink }}" data-reveal style="--i:{{ .i | default 0 }}">
   <span class="material-row__num">{{ printf "%02d" $p.Weight }}</span>
   <div class="material-row__body">
     <h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
