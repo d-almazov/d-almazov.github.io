@@ -4,7 +4,7 @@
 
 ## Локальний запуск
 
-Потрібен [Hugo](https://gohugo.io/installation/) версії 0.128 або новішої.
+Потрібен [Hugo](https://gohugo.io/installation/) версії 0.156 або новішої.
 
 ```bash
 hugo server

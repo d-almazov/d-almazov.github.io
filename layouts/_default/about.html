@@ -8,7 +8,7 @@
       <h1 class="hero-in" style="--d:1">{{ site.Params.author }}</h1>
       <p class="lead hero-in" style="--d:2">{{ .Description }}</p>
       <div class="about-hero__tags hero-in" style="--d:3">
-        {{ range site.Data.subjects }}<span class="tag tag--{{ .color }}">{{ partial "icon.html" (dict "name" .icon) }}{{ .title }}</span>{{ end }}
+        {{ range hugo.Data.subjects }}<span class="tag tag--{{ .color }}">{{ partial "icon.html" (dict "name" .icon) }}{{ .title }}</span>{{ end }}
       </div>
     </div>
     {{ with $photo }}
@@ -26,7 +26,7 @@
       <div class="side-card">
         <h2>Напрями</h2>
         <ul class="side-list">
-          {{ range site.Data.subjects }}
+          {{ range hugo.Data.subjects }}
             <li>
               {{ if .link }}<a href="{{ .link | relURL }}">{{ else }}<span>{{ end }}
                 <span class="side-list__icon tag--{{ .color }}" aria-hidden="true">{{ partial "icon.html" (dict "name" .icon) }}</span>

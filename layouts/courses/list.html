@@ -3,7 +3,7 @@
   {{- /* ================= Course catalogue ================= */ -}}
   {{- $courses := .Sections.ByWeight -}}
   {{- $groups := slice -}}
-  {{- range site.Data.subjects }}{{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}{{ end -}}
+  {{- range hugo.Data.subjects }}{{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}{{ end -}}
   <div class="container page-shell">
     {{ partial "breadcrumbs.html" . }}
     <header class="page-header page-header--compact page-header--split">
@@ -22,7 +22,7 @@
 
     <div class="course-grid" data-filter-list>
       {{ range $courses }}{{ partial "course-card.html" . }}{{ end }}
-      {{ range site.Data.subjects }}
+      {{ range hugo.Data.subjects }}
         {{ if .soon }}
           <article class="course-card course-card--soon" data-reveal data-group="{{ .group | urlize }}">
             <span class="course-card__icon tag--{{ .color }}" aria-hidden="true">{{ partial "icon.html" (dict "name" .icon) }}</span>
