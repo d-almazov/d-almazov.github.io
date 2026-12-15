@@ -6,7 +6,7 @@ weight: 40
 
 ## Першоджерело
 
-Курс адаптовано з онлайн-курсу MathWorks [*Designing and Simulating Physical Models with Simscape*](https://www.coursera.org/learn/physical-modeling-with-simscape) на Coursera. Відео — це оригінальні відео MathWorks з українським дубляжем і перекладеними написами на слайдах. Інтерфейс MATLAB у них лишився англійським. Конспекти, завдання й тести переписано українською на основі відео й читань курсу.
+Курс адаптовано з онлайн-курсу MathWorks [*Designing and Simulating Physical Models with Simscape* (англ. проєктування й моделювання фізичних моделей у Simscape)](https://www.coursera.org/learn/physical-modeling-with-simscape) на Coursera. Відео — це оригінальні відео MathWorks з українським дубляжем і перекладеними написами на слайдах. Інтерфейс MATLAB у них лишився англійським. Конспекти, завдання й тести переписано українською на основі відео й читань курсу.
 
 Відповідність уроків модулям оригіналу:
 
