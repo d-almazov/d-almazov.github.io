@@ -26,6 +26,18 @@ weight: 10
 3. У MATLAB відкрийте папку `Designing and Simulating Physical Systems`, клацніть правою кнопкою → **Add to Path** (англ. додати до шляху) → **Selected Folders and Subfolders** (англ. вибрані папки й підпапки).
 4. Виконайте в Command Window (англ. командне вікно) `savepath`, щоб шлях зберігся.
 
+Що лежить у папці і де це знадобиться:
+
+| Папка | Файли | Урок |
+|---|---|---|
+| Module 2 | `massSpringDamper.slx`, `gearMechanism.slx`, `heatLoss.slx`, `heatLossParameters.m` | [Урок 5](/courses/simscape/lectures/05-single-domain/), [практична 1](/courses/simscape/assignments/01-explore-single-domain/) |
+| Module 2 | `actuatorParameters_GL.m` (у відео — `actuatorParams.m`) | [Урок 7](/courses/simscape/lectures/07-hydraulic-lift/) |
+| Module 3 → Broken model | `ComponentizedModel_GL.slx`, `DC_Motor_GL.slx`, `Gears_GL.slx`, `Crank_Slider_GL.slx` | [Урок 9](/courses/simscape/lectures/09-troubleshooting/) |
+| Module 4 | `heatLoss_GL.slx`, `heatLossParameters_GL.m` | [Урок 12](/courses/simscape/lectures/12-thermostat/) |
+| Module 4 → Reciprocating Saw Heat Project | `ReciprocatingSawModelHeatProjectStart.slx`, `GearsHeatProject.slx`, `CrankSliderHeatProject.slx` | [Фінальний проєкт](/courses/simscape/assignments/02-final-project/) |
+
+Решту моделей (RLC-коло, фільтр, пилу, підйомник) ви будуєте з нуля за уроками.
+
 ## Структура
 
 | Модуль | Уроки | Про що |
